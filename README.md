@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="capibara.svg" width="180" alt="Capibara con sombrero negro de hacker y un portátil">
-</p>
-
 <h1 align="center">Isaac Marval Hernández</h1>
 <p align="center"><b>Seguridad · IA aplicada · Software</b></p>
 
