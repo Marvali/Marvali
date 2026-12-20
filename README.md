@@ -1,56 +1,59 @@
-<h1 align="center">Isaac Marval Hernández</h1>
-<p align="center"><b>Seguridad · IA aplicada · Software</b></p>
+# Isaac Marval Hernández
 
-<p align="center">
-  <a href="https://marvali.github.io/">Portfolio y CV</a> ·
-  <a href="https://www.linkedin.com/in/isaacmarval/">LinkedIn</a>
+<p>
+  <a href="https://github.com/Marvali"><img alt="Seguir en GitHub" src="https://img.shields.io/github/followers/Marvali?label=Follow&style=social"></a>
+  <a href="https://www.linkedin.com/in/isaacmarval/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-isaacmarval-0A66C2?logo=linkedin&logoColor=white"></a>
+  <a href="https://marvali.github.io/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-marvali.github.io-181717?logo=githubpages&logoColor=white"></a>
+  <img alt="Visitas al perfil" src="https://komarev.com/ghpvc/?username=Marvali&label=Profile%20Hits&color=brightgreen">
 </p>
 
-Ingeniero de sistemas de información y Técnico Superior en Telecomunicaciones e Informática. Trabajo en
-ciberseguridad en Deloitte, en gestión de riesgo de terceros (TPRM). Vengo de la inteligencia de amenazas (OSINT)
-y me centro en la IA aplicada a información que no puede salir de casa.
+```nasm
+; presentacion.asm  -  x86-64, Linux
+; nasm -f elf64 presentacion.asm && ld presentacion.o -o isaac && ./isaac
 
-## En qué trabajo
+section .data
+    hola    db  "Hola, soy Isaac Marval Hernández.", 10
+            db  "Ingeniero de sistemas de información.", 10
+            db  "Ciberseguridad (TPRM) en Deloitte.", 10
+    largo   equ $ - hola
 
-**Un LLM local con RAG para datos confidenciales.** Un sistema de análisis documental para un organismo
-público que funciona en un equipo aislado, sin internet y con modelos locales. Responde solo con lo que hay en el
-archivo y cita el documento y la página de cada dato, para que quien pregunta pueda comprobarlo en el original.
+section .text
+    global _start
 
-- Búsqueda híbrida (palabras y vectores) sobre un índice local, modelo de lenguaje en local y OCR en español.
-- Registro de accesos encadenado y análisis de riesgos con el ENS y MAGERIT 4.0.
-- Construido dirigiendo agentes de código: la memoria estudia qué controles hacen falta para fiarse de un código
-  que nadie ha escrito a mano.
-- En la prueba de escala: 13.682 documentos (25,21 GB) procesados y 41 de 41 pruebas automáticas superadas.
+_start:
+    mov     rax, 1              ; sys_write
+    mov     rdi, 1              ; stdout
+    lea     rsi, [rel hola]     ; el mensaje
+    mov     rdx, largo          ; cuántos bytes
+    syscall
 
-El código es privado.
+    mov     rax, 60             ; sys_exit
+    xor     edi, edi            ; código 0: todo bien
+    syscall
+```
 
-## Trayectoria
+```console
+$ ./isaac
+Hola, soy Isaac Marval Hernández.
+Ingeniero de sistemas de información.
+Ciberseguridad (TPRM) en Deloitte.
+```
 
-- **Ciberseguridad · Third-Party Risk Management (prácticas)**, Deloitte (actualidad)
-- **Grado en Ingeniería de Sistemas de Información**, Universidad de Alcalá (2022 – 2027)
-- **Becario de Cyber Threat Intelligence (OSINT)**, Qintegra (2022)
-- **Técnico informático en prácticas**, OpenSpring S.L. / Datatronics (2022)
-- **Técnico Superior en Telecomunicaciones e Informática**, Salesianos de Atocha, Madrid (2020 – 2022)
+<img src="arranque.svg" width="100%" alt="Marval OS: la pantalla se enciende, arranca el sistema, muestra la ficha de Isaac (ciberseguridad TPRM en Deloitte, lenguajes, proyecto SIADCI y contacto), arranca sus ocho proyectos como servicios y se apaga.">
 
-## Proyectos
+## Repositorios
 
-| Proyecto | Qué es | Tecnología |
-|---|---|---|
-| [RAG del reglamento de F1](https://github.com/Marvali/RAG-LLM-) | Preguntas al reglamento técnico FIA 2026 con un LLM local | Python, FAISS, Sentence Transformers |
-| [Detección y seguimiento de peatones](https://github.com/Marvali/Vision-Artificial-isaac-diego) | Detectores ACF frente a YOLOv4, seguimiento con Kalman | MATLAB, YOLOv4 |
-| [Algoritmos evolutivos para parques eólicos](https://github.com/Marvali/Trabajos-Softcomp-duoq) | Coral Reef Optimization para colocar aerogeneradores | Python, NumPy, Numba |
-| [Fábrica de galletas concurrente](https://github.com/Marvali/PL1Paradigmas) | Hilos Java, recursos compartidos y cliente remoto por RMI | Java, Swing, RMI |
-| [Base de datos relacional de cine](https://github.com/Marvali/Base-de-datos) | Modelado, triggers de auditoría y roles en PostgreSQL | SQL, PL/pgSQL |
-| [Red social de recetas](https://github.com/Marvali/Recetas-paginasweb-frontYBack) | Aplicación web completa para compartir recetas | JavaScript, Java, PostgreSQL |
-| [Simulador de préstamo francés](https://github.com/Marvali/simulador-prestamo-frances-2026) | Amortización francesa y coste efectivo | Python |
-| [Criptografía post-cuántica](https://github.com/Marvali/criptografia) | Kyber-512 (ML-KEM) frente a RSA-2048 | Python |
+```json
+[
+  { "repo": "RAG-LLM-",                      "qué": "RAG sobre el reglamento técnico FIA 2026 con un LLM local", "stack": ["Python", "FAISS", "LM Studio"] },
+  { "repo": "criptografia",                  "qué": "cifrado híbrido educativo con Kyber-512 (ML-KEM)",        "stack": ["Python", "pqcrypto"] },
+  { "repo": "Vision-Artificial-isaac-diego",  "qué": "ACF frente a YOLOv4 y seguimiento con Kalman",            "stack": ["MATLAB", "YOLOv4"] },
+  { "repo": "Trabajos-Softcomp-duoq",        "qué": "Coral Reef Optimization para parques eólicos",           "stack": ["Python", "Numba"] },
+  { "repo": "Base-de-datos",                 "qué": "PostgreSQL con triggers de auditoría y cuatro roles",     "stack": ["SQL", "PL/pgSQL"] },
+  { "repo": "PL1Paradigmas",                 "qué": "fábrica de galletas con hilos Java y un cliente RMI",     "stack": ["Java", "Swing", "RMI"] },
+  { "repo": "Recetas-paginasweb-frontYBack", "qué": "red social para compartir recetas",                       "stack": ["JavaScript", "PostgreSQL"] },
+  { "repo": "simulador-prestamo-frances-2026", "qué": "amortización francesa y coste efectivo",                "stack": ["Python"] }
+]
+```
 
-## Herramientas
-
-- **IA y LLM:** RAG, LLM en local, prompt engineering, aprendizaje automático, visión artificial
-- **Desarrollo con agentes:** Claude Code, Codex, GitHub Copilot
-- **Seguridad:** gestión de riesgo de terceros (TPRM), OSINT, inteligencia de amenazas, OPSEC, adquisición forense, redes
-- **Lenguajes:** Python, Java, C++, SQL, JavaScript, MATLAB, Bash, PowerShell
-- **Sistemas:** Linux, Windows, Docker, virtualización, TCP/IP
-- **Certificaciones:** Cisco CCNA (Switching, Routing & Wireless), CCNAv7, IT Essentials
-- **Idiomas:** español nativo, inglés C1
+[RAG-LLM-](https://github.com/Marvali/RAG-LLM-) · [criptografia](https://github.com/Marvali/criptografia) · [Vision-Artificial](https://github.com/Marvali/Vision-Artificial-isaac-diego) · [Softcomp](https://github.com/Marvali/Trabajos-Softcomp-duoq) · [Base-de-datos](https://github.com/Marvali/Base-de-datos) · [PL1Paradigmas](https://github.com/Marvali/PL1Paradigmas) · [Recetas](https://github.com/Marvali/Recetas-paginasweb-frontYBack) · [Simulador de préstamo](https://github.com/Marvali/simulador-prestamo-frances-2026)
